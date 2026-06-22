@@ -41,8 +41,15 @@ can offer challenging problems, and contributes to open source, I would love to 
 
 ## Employment
 
+### Software Engineer at [Millennium](https://www.mlp.com/)
+<div class="years">2024 - 2026</div>
+
+ - Built out PM facing tooling for caparb and converts teams, covering analytics for bond, cds, equities and convertibles.
+ - Established CI and CD pipelines and practices for caparb and equity factor model teams.
+ - Migrated equity factor model infrastructure from physical servers to kubernetes.
+
 ### Principal Systems Engineer at [BlueCove](https://www.bluecove.com/)
-<div class="years">2022 - </div>
+<div class="years">2022 - 2024</div>
 
 - Built a flexible and performant OMS (Order Management System) to support multiple trading platforms, with zero downtime during the migration.
 - Rebuilt the systems team, doubling it's size.
