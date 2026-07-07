@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 
   <title>
-    {{ if eq .URL "/" }}
+    {{ if .IsHome }}
       {{ .Site.Params.Title }} &middot; {{ .Site.Params.Tagline }}
     {{ else }}
       {{ .Title }} &middot; {{ .Site.Params.Title }}
@@ -31,5 +31,5 @@
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
 
   <!-- RSS -->
-  <link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/index.xml">
 </head>

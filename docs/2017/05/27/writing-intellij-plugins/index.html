@@ -30,7 +30,7 @@
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
 
   
-  <link rel="alternate" type="application/rss+xml" title="RSS" href="https://lfn3.net/atom.xml">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="https://lfn3.net/index.xml">
 </head>
 
 
@@ -59,69 +59,53 @@
   <p>I&rsquo;ve spent some time working on an IntelliJ plugin during our free time at work.
 There&rsquo;s quite a bit of stuff I&rsquo;ve learned from either reading source or messing
 with things until they worked, and I thought I&rsquo;d record some of that.</p>
-
 <p>You&rsquo;ll need some knowledge of how IntelliJ plugins work, mostly about the Psi
 model and it&rsquo;s API. If you want to learn about that, you should probably start
 with <a href="http://www.jetbrains.org/intellij/sdk/docs/basics/architectural_overview/psi_files.html">this</a>
 or <a href="http://www.jetbrains.org/intellij/sdk/docs/basics/architectural_overview/psi_elements.html">this</a>.
 Anyway, tip #1 - PsiTrees are sensitive about what elements you put where.</p>
-
 <p>The problem I was having was that after inserting an annotation I&rsquo;d generated on
 a variable, the code analysis was freaking out about it being in the wrong place.</p>
-
 <p>This was inside a quickfix, and the code in question looked something like this:</p>
-
-<pre><code class="language-java">PsiElementFactory factory = JavaPsiFacade.getElementFactory(project);
-
-PsiAnnotation annotation = factory.createAnnotationFromText(
-  &quot;@&quot; + annotationToApply.getSubtypeFQN(),
-  variableToAnnotate.getContainingFile());
-
-if (variableToAnnotate != null) {
-    variableToAnnotate.addBefore(annotation,
-                                 variableToAnnotate.getTypeElement());
-}
-</code></pre>
-
-<p>The code it was generating looked correct after it&rsquo;d been output, but I was
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>PsiElementFactory factory <span style="color:#f92672">=</span> JavaPsiFacade.<span style="color:#a6e22e">getElementFactory</span>(project);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>PsiAnnotation annotation <span style="color:#f92672">=</span> factory.<span style="color:#a6e22e">createAnnotationFromText</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;@&#34;</span> <span style="color:#f92672">+</span> annotationToApply.<span style="color:#a6e22e">getSubtypeFQN</span>(),
+</span></span><span style="display:flex;"><span>  variableToAnnotate.<span style="color:#a6e22e">getContainingFile</span>());
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (variableToAnnotate <span style="color:#f92672">!=</span> <span style="color:#66d9ef">null</span>) {
+</span></span><span style="display:flex;"><span>    variableToAnnotate.<span style="color:#a6e22e">addBefore</span>(annotation,
+</span></span><span style="display:flex;"><span>                                 variableToAnnotate.<span style="color:#a6e22e">getTypeElement</span>());
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>The code it was generating looked correct after it&rsquo;d been output, but I was
 getting complaints that &ldquo;annotations are not allowed here&rdquo;.</p>
-
-<p><img src="https://lfn3.net/img/posts/writing-intellij-plugins/after-quickfix.png" alt="annotations not allowed here" /></p>
-
+<p><img src="https://lfn3.net/img/posts/writing-intellij-plugins/after-quickfix.png" alt="annotations not allowed here"></p>
 <p>Along with it not showing the inspection I&rsquo;d fixed as being fixed. (You can see
 the quickfix is still available). I had a look at the PsiTree and it looked
 correct.</p>
-
-<p><img src="https://lfn3.net/img/posts/writing-intellij-plugins/psi-tree.png" alt="psitree" /></p>
-
+<p><img src="https://lfn3.net/img/posts/writing-intellij-plugins/psi-tree.png" alt="psitree"></p>
 <p>You can see the annotation element is there, inside the modifier list. There&rsquo;s
 one thing that&rsquo;s important to know about the Psi Viewer: It reparses the code in
 question, it doesn&rsquo;t use the same PsiTree as the editor does for file you&rsquo;re
 looking at.</p>
-
 <p>Hopefully that should give away the issue: I was putting the annotation directly
 under the variable PsiElement, rather than inside a ModifierList. The fix was
 pretty simple, what I ended up doing was this:</p>
-
-<pre><code class="language-java">PsiElementFactory factory = JavaPsiFacade.getElementFactory(project);
-
-PsiAnnotation annotation = factory.createAnnotationFromText(
-  &quot;@&quot; + annotationToApply.getSubtypeFQN(),
-  variableToAnnotate.getContainingFile());
-
-if (variableToAnnotate != null &amp;&amp;
-    variableToAnnotate.getModifierList() != null) {
-  variableToAnnotate.getModifierList().add(annotation);
-}
-</code></pre>
-
-<p>Rather than just putting the annotation on the variable, I pull out the modifier
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>PsiElementFactory factory <span style="color:#f92672">=</span> JavaPsiFacade.<span style="color:#a6e22e">getElementFactory</span>(project);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>PsiAnnotation annotation <span style="color:#f92672">=</span> factory.<span style="color:#a6e22e">createAnnotationFromText</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;@&#34;</span> <span style="color:#f92672">+</span> annotationToApply.<span style="color:#a6e22e">getSubtypeFQN</span>(),
+</span></span><span style="display:flex;"><span>  variableToAnnotate.<span style="color:#a6e22e">getContainingFile</span>());
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (variableToAnnotate <span style="color:#f92672">!=</span> <span style="color:#66d9ef">null</span> <span style="color:#f92672">&amp;&amp;</span>
+</span></span><span style="display:flex;"><span>    variableToAnnotate.<span style="color:#a6e22e">getModifierList</span>() <span style="color:#f92672">!=</span> <span style="color:#66d9ef">null</span>) {
+</span></span><span style="display:flex;"><span>  variableToAnnotate.<span style="color:#a6e22e">getModifierList</span>().<span style="color:#a6e22e">add</span>(annotation);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Rather than just putting the annotation on the variable, I pull out the modifier
 list and put it on the end.</p>
-
 <p>It seems like every variable has a modifier list regardless of if it actually
 has any modifiers, i.e. at worst there should be an empty list. So the null
 check there is probably a little overly defensive.</p>
-
 <p>I&rsquo;ve got a bunch more similar stories tucked away in my brain, so hopefully this
 can be a series that I might actually write semi-regularly, unlike the scattered
 posts I otherwise make&hellip;</p>

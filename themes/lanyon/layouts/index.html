@@ -1,7 +1,7 @@
 {{ partial "default_head.html" . }}
 
 <div class="posts">
-  {{ range .Data.Pages }}
+  {{ range .Site.RegularPages }}
     {{ if eq .Type "post"}}
       <div class="post post-summary">
         <h1 class="post-title"><a href="{{ .Permalink }}">{{ .Title }}</a></h1>

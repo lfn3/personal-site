@@ -30,7 +30,7 @@
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
 
   
-  <link rel="alternate" type="application/rss+xml" title="RSS" href="https://lfn3.net/atom.xml">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="https://lfn3.net/index.xml">
 </head>
 
 
@@ -61,192 +61,145 @@ I&rsquo;ve been using <a href="https://github.com/Day8/re-frame">re-frame</a> to
 which has been a very satisfying experience. It&rsquo;s made me quite a bit happier than the month or so I spent working with
 <a href="https://vuejs.org/">Vue.js</a> for a project at <a href="https://www.lmax.com">LMAX</a>.
 But all of that&rsquo;s probably a topic for another post.</p>
-
 <p>One of the things that I (along with a good chunk of the internet, <a href="https://www.google.com/search?q=don%27t+break+the+back+button">apparently</a>)
 loathe is when a web site or app renders the back button non-functional, or otherwise stops it from doing what I expect.
 So of course as soon as I added a second panel to my application (I managed to hack away on a single page for a while.)
 I had to fix the back button.</p>
-
 <p>Re-frame&rsquo;s (extensive, witty, and generally awesome) <a href="https://github.com/Day8/re-frame/tree/master/docs">documentation</a>
 already has <a href="https://github.com/Day8/re-frame/blob/master/docs/Navigation.md">a page</a> on how to handle navigation.
 The approach it takes is totally reasonable in terms of the web-app itself, and if you&rsquo;re using re-frame outside of a
 web page, it&rsquo;s probably just fine.</p>
-
 <p>It will not, result in the browser knowing a transition has happened, so the url will not change, and the back button
- will drag you back to the last site you were on, rather than undoing the last thing you clicked on (as I would expect
- in this case).</p>
-
+will drag you back to the last site you were on, rather than undoing the last thing you clicked on (as I would expect
+in this case).</p>
 <p>Fortunately there&rsquo;s a <a href="https://caniuse.com/#feat=history">widely supported</a> browser
 <a href="https://developer.mozilla.org/en-US/docs/Web/API/History_API">history api</a> that&rsquo;ll let us sort this out.</p>
-
 <p>There&rsquo;s three things we need to do:</p>
-
 <ol>
 <li><code>pushState</code> when a link is clicked</li>
 <li>Handle the <code>popstate</code> event (triggered when someone hits the forward or back button)</li>
 <li>Make sure our initial state is correct</li>
 </ol>
-
 <p>Let&rsquo;s get started.</p>
-
 <h2 id="using-pushstate">Using <code>pushState</code></h2>
-
 <p>As of the time of writing, the <a href="https://github.com/Day8/re-frame/blob/d9cdb53/docs/Navigation.md">re-frame docs</a> have
 suggested the following snippet for navigating between panels in an app:</p>
-
-<pre><code class="language-clojure">(re-frame/reg-event-db
-  :set-active-panel
-  (fn [db [_ value]]
-    (assoc db :active-panel value)))
-
-(re-frame/dispatch 
-  [:set-active-panel :panel1])
-
-
-(re-frame/reg-sub
-  :active-panel
-  (fn [db _]
-    (:active-panel db)))
-
-(defn panel1
- []
- [:div  {:on-click #(re-frame/dispatch [:set-active-panel :panel2])}
-        &quot;Here&quot; ])
-
-(defn panel2
- []
- [:div &quot;There&quot;])
-
-(defn high-level-view 
-  []
-  (let [active  (re-frame/subscribe [:active-panel])]
-    (fn []
-      [:div
-       [:div.title   &quot;Heading&quot;]
-       (condp = @active                ;; or you could look up in a map
-         :panel1   [panel1]
-         :panel2   [panel2])])))
-</code></pre>
-
-<p>There&rsquo;s a couple of different ways we can handle this, but what seems to be the most correct method (at least to me)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-clojure" data-lang="clojure"><span style="display:flex;"><span>(<span style="color:#a6e22e">re-frame/reg-event-db</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">:set-active-panel</span>
+</span></span><span style="display:flex;"><span>  (<span style="color:#66d9ef">fn </span>[db [_ value]]
+</span></span><span style="display:flex;"><span>    (assoc db <span style="color:#e6db74">:active-panel</span> value)))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>(<span style="color:#a6e22e">re-frame/dispatch</span> 
+</span></span><span style="display:flex;"><span>  [<span style="color:#e6db74">:set-active-panel</span> <span style="color:#e6db74">:panel1</span>])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>(<span style="color:#a6e22e">re-frame/reg-sub</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">:active-panel</span>
+</span></span><span style="display:flex;"><span>  (<span style="color:#66d9ef">fn </span>[db _]
+</span></span><span style="display:flex;"><span>    (<span style="color:#e6db74">:active-panel</span> db)))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>(<span style="color:#66d9ef">defn </span>panel1
+</span></span><span style="display:flex;"><span> []
+</span></span><span style="display:flex;"><span> [<span style="color:#e6db74">:div</span>  {<span style="color:#e6db74">:on-click</span> <span style="color:#f92672">#</span>(<span style="color:#a6e22e">re-frame/dispatch</span> [<span style="color:#e6db74">:set-active-panel</span> <span style="color:#e6db74">:panel2</span>])}
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;Here&#34;</span> ])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>(<span style="color:#66d9ef">defn </span>panel2
+</span></span><span style="display:flex;"><span> []
+</span></span><span style="display:flex;"><span> [<span style="color:#e6db74">:div</span> <span style="color:#e6db74">&#34;There&#34;</span>])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>(<span style="color:#66d9ef">defn </span>high-level-view 
+</span></span><span style="display:flex;"><span>  []
+</span></span><span style="display:flex;"><span>  (<span style="color:#66d9ef">let </span>[active  (<span style="color:#a6e22e">re-frame/subscribe</span> [<span style="color:#e6db74">:active-panel</span>])]
+</span></span><span style="display:flex;"><span>    (<span style="color:#66d9ef">fn </span>[]
+</span></span><span style="display:flex;"><span>      [<span style="color:#e6db74">:div</span>
+</span></span><span style="display:flex;"><span>       [<span style="color:#e6db74">:div.title</span>   <span style="color:#e6db74">&#34;Heading&#34;</span>]
+</span></span><span style="display:flex;"><span>       (<span style="color:#a6e22e">condp</span> = <span style="color:#f92672">@</span>active                <span style="color:#75715e">;; or you could look up in a map</span>
+</span></span><span style="display:flex;"><span>         <span style="color:#e6db74">:panel1</span>   [panel1]
+</span></span><span style="display:flex;"><span>         <span style="color:#e6db74">:panel2</span>   [panel2])])))
+</span></span></code></pre></div><p>There&rsquo;s a couple of different ways we can handle this, but what seems to be the most correct method (at least to me)
 is using re-frame&rsquo;s <a href="https://github.com/Day8/re-frame/blob/master/docs/Effects.md">effects</a> api.</p>
-
 <p>So what do we need to get this working? We&rsquo;ll need to use <code>reg-event-fx</code> to create something very similar to the
 existing <code>:set-active-panel</code> event handler, have that emit a new effect, and finally <code>reg-fx</code> to handle that effect.
 I suggest you leave the existing <code>:set-active-panel</code> event handler in place, we&rsquo;ll need it again in a minute.
 But let&rsquo;s get started with the new event handler:</p>
-
-<pre><code class="language-clojure">(re-frame/reg-event-fx :navigate-to-panel
-  (fn [{:keys [db]} [_ url panel]]
-    ;Same as :set-active-panel
-    {:db         (assoc db :active-panel panel)
-    ;New push state effect
-     :push-state [url panel]}))
-     
-</code></pre>
-
-<p>Let&rsquo;s add a effect handler using <code>reg-fx</code> to deal with our newly added <code>:push-state</code> effect:</p>
-
-<pre><code class="language-clojure">(re-frame/reg-fx :push-state
-  (fn [[url state :as value]]
-  ;Grab the history object off the top level window
-    (-&gt; (.-history js/window)
-        ;Invoke the `pushState` function with...
-        (.pushState                     
-          ;state object this is stored by the browser
-          ;&quot;serialize&quot; some edn by `pr-str`ing it
-          (pr-str state)
-          ;&quot;title&quot; - currently ignored.
-          &quot;&quot;        
-          ;the new url we want displayed
-          url))))
-</code></pre>
-
-<p>We&rsquo;ll also have to update the existing <code>on-click</code> handler:</p>
-
-<pre><code class="language-clojure">(defn panel1
-  []
-                                       ;change the key and add the url
-  [:div {:on-click #(re-frame/dispatch [:navigate-to-panel &quot;/panel2&quot; :panel2])}
-   &quot;Here&quot;])
-</code></pre>
-
-<p>This is only a part of the wiring we need to do, but it should trigger some of the changes we&rsquo;re looking for.
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-clojure" data-lang="clojure"><span style="display:flex;"><span>(<span style="color:#a6e22e">re-frame/reg-event-fx</span> <span style="color:#e6db74">:navigate-to-panel</span>
+</span></span><span style="display:flex;"><span>  (<span style="color:#66d9ef">fn </span>[{<span style="color:#e6db74">:keys</span> [db]} [_ url panel]]
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">;Same as :set-active-panel</span>
+</span></span><span style="display:flex;"><span>    {<span style="color:#e6db74">:db</span>         (assoc db <span style="color:#e6db74">:active-panel</span> panel)
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">;New push state effect</span>
+</span></span><span style="display:flex;"><span>     <span style="color:#e6db74">:push-state</span> [url panel]}))
+</span></span><span style="display:flex;"><span>     
+</span></span></code></pre></div><p>Let&rsquo;s add a effect handler using <code>reg-fx</code> to deal with our newly added <code>:push-state</code> effect:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-clojure" data-lang="clojure"><span style="display:flex;"><span>(<span style="color:#a6e22e">re-frame/reg-fx</span> <span style="color:#e6db74">:push-state</span>
+</span></span><span style="display:flex;"><span>  (<span style="color:#66d9ef">fn </span>[[url state <span style="color:#e6db74">:as</span> value]]
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">;Grab the history object off the top level window</span>
+</span></span><span style="display:flex;"><span>    (-&gt; (<span style="color:#a6e22e">.-history</span> js/window)
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">;Invoke the `pushState` function with...</span>
+</span></span><span style="display:flex;"><span>        (<span style="color:#a6e22e">.pushState</span>                     
+</span></span><span style="display:flex;"><span>          <span style="color:#75715e">;state object this is stored by the browser</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#75715e">;&#34;serialize&#34; some edn by `pr-str`ing it</span>
+</span></span><span style="display:flex;"><span>          (pr-str state)
+</span></span><span style="display:flex;"><span>          <span style="color:#75715e">;&#34;title&#34; - currently ignored.</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#e6db74">&#34;&#34;</span>        
+</span></span><span style="display:flex;"><span>          <span style="color:#75715e">;the new url we want displayed</span>
+</span></span><span style="display:flex;"><span>          url))))
+</span></span></code></pre></div><p>We&rsquo;ll also have to update the existing <code>on-click</code> handler:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-clojure" data-lang="clojure"><span style="display:flex;"><span>(<span style="color:#66d9ef">defn </span>panel1
+</span></span><span style="display:flex;"><span>  []
+</span></span><span style="display:flex;"><span>                                       <span style="color:#75715e">;change the key and add the url</span>
+</span></span><span style="display:flex;"><span>  [<span style="color:#e6db74">:div</span> {<span style="color:#e6db74">:on-click</span> <span style="color:#f92672">#</span>(<span style="color:#a6e22e">re-frame/dispatch</span> [<span style="color:#e6db74">:navigate-to-panel</span> <span style="color:#e6db74">&#34;/panel2&#34;</span> <span style="color:#e6db74">:panel2</span>])}
+</span></span><span style="display:flex;"><span>   <span style="color:#e6db74">&#34;Here&#34;</span>])
+</span></span></code></pre></div><p>This is only a part of the wiring we need to do, but it should trigger some of the changes we&rsquo;re looking for.
 For starters, you should see the url change to &ldquo;/panel2&rdquo; when you click on &ldquo;Here&rdquo;.
 If you open up the browser console and type in <code>window.history.state</code> you should see an object with the
 value you just passed as the first argument to <code>pushState</code> - in this case <code>&quot;:panel2&quot;</code>
 Clicking the back button won&rsquo;t work yet, we still have to update the application state on <code>popstate</code>.</p>
-
 <h2 id="handling-the-popstate-event">Handling the <code>popstate</code> event</h2>
-
 <p>This bit&rsquo;s pretty simple, we just need to make a function that&rsquo;ll consume the event object we&rsquo;re sent by the browser
 when the back button is hit.</p>
-
 <p>In this case we can do something like:</p>
-
-<pre><code class="language-clojure">(defn handle-pop-state [evt]
-  ;`.-state` has what we passed as the first arg to `pushState`
-  (let [state (edn/read-string (.-state evt))]      
-    (re-frame.core/dispatch [:set-active-panel state])))
-</code></pre>
-
-<p>Hopefully that&rsquo;s understandable. We&rsquo;re just trying to update the application state back to
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-clojure" data-lang="clojure"><span style="display:flex;"><span>(<span style="color:#66d9ef">defn </span>handle-pop-state [evt]
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">;`.-state` has what we passed as the first arg to `pushState`</span>
+</span></span><span style="display:flex;"><span>  (<span style="color:#66d9ef">let </span>[state (<span style="color:#a6e22e">edn/read-string</span> (<span style="color:#a6e22e">.-state</span> evt))]      
+</span></span><span style="display:flex;"><span>    (<span style="color:#a6e22e">re-frame.core/dispatch</span> [<span style="color:#e6db74">:set-active-panel</span> state])))
+</span></span></code></pre></div><p>Hopefully that&rsquo;s understandable. We&rsquo;re just trying to update the application state back to
 what it was before the link was clicked. In this case that just means setting the <code>:active-panel</code> key
 back to <code>:panel1</code>, which we can use the existing <code>:set-active-panel</code> event for.</p>
-
 <p>Obviously if your application is more complicated you might need to add more logic than what&rsquo;s in the
 sample <code>:set-active-panel</code> handler. In fact you could send the whole <code>db</code> state. There&rsquo;s a limitation
 on the size of the serialized state value (640k characters in Firefox, at least), but you can probably
 get quite a bit in there before running into trouble.</p>
-
 <p>In any case, we then need to bind that pop-state handler in the right place:</p>
-
-<pre><code class="language-clojure">(set! (.-onpopstate js/window) handle-pop-state)
-</code></pre>
-
-<p>I&rsquo;ve got this inside my <code>main</code> method in my <code>core.cljs</code> file. There shouldn&rsquo;t be any issues with rebinding it
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-clojure" data-lang="clojure"><span style="display:flex;"><span>(<span style="color:#a6e22e">set!</span> (<span style="color:#a6e22e">.-onpopstate</span> js/window) handle-pop-state)
+</span></span></code></pre></div><p>I&rsquo;ve got this inside my <code>main</code> method in my <code>core.cljs</code> file. There shouldn&rsquo;t be any issues with rebinding it
 if it gets reloaded by figwheel or anything.</p>
-
 <p>So what happens now? If you try to go back from <code>:panel2</code> you should see nothing, and if you look in the console you&rsquo;ll
-probably see an error pointing towards the <code>edn/read-string</code> expression in <code>handle-pop-state</code>.</p>
-
+probably see an error pointing towards the <code>edn/read-string </code> expression in <code>handle-pop-state</code>.</p>
 <p>The problem here is the fact that we didn&rsquo;t push any state for the initial page we were on, so when we go back
 (triggering a <code>popstate</code>) we get nil for <code>.-state</code> which <code>read-string</code> rightly barfs on.</p>
-
 <p>Thankfully, the fix is simple.</p>
-
 <h2 id="making-sure-our-initial-state-is-correct">Making sure our initial state is correct</h2>
-
 <p>Open up a new tab and navigate to the page again, then open the console and enter <code>window.history.state</code> again.
 You&rsquo;ll get back <code>null</code>. This is the cause of the problem we&rsquo;re having.</p>
-
 <p>So what we want to do is add a snippet like so:</p>
-
-<pre><code class="language-clojure">(.replaceState (.-history js/window)
-                   (pr-str :panel1)     ; state, will replace the initial null state
-                   &quot;&quot;)                  ; title
-</code></pre>
-
-<p>This will replace the initial null state with the provided state. You can put this at the top level, or inside your
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-clojure" data-lang="clojure"><span style="display:flex;"><span>(<span style="color:#a6e22e">.replaceState</span> (<span style="color:#a6e22e">.-history</span> js/window)
+</span></span><span style="display:flex;"><span>                   (pr-str <span style="color:#e6db74">:panel1</span>)     <span style="color:#75715e">; state, will replace the initial null state</span>
+</span></span><span style="display:flex;"><span>                   <span style="color:#e6db74">&#34;&#34;</span>)                  <span style="color:#75715e">; title</span>
+</span></span></code></pre></div><p>This will replace the initial null state with the provided state. You can put this at the top level, or inside your
 main function. This should make the back button work perfectly. Only problem you might run into is if you&rsquo;re using
 something like figwheel to hot reload the page. On this case this chunk of code will execute every time the page
 reloads, smashing the actual current state. To fix this we can simply wrap it with a conditional statement:</p>
-
-<pre><code class="language-clojure">(when (nil? (-&gt; js/window (.-history) (.-state)))
-    (.replaceState (.-history js/window)
-                   (pr-str {:handler :home})
-                   &quot;&quot;))
-</code></pre>
-
-<h2 id="wrapping-up">Wrapping up</h2>
-
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-clojure" data-lang="clojure"><span style="display:flex;"><span>(when (nil? (-&gt; js/window (<span style="color:#a6e22e">.-history</span>) (<span style="color:#a6e22e">.-state</span>)))
+</span></span><span style="display:flex;"><span>    (<span style="color:#a6e22e">.replaceState</span> (<span style="color:#a6e22e">.-history</span> js/window)
+</span></span><span style="display:flex;"><span>                   (pr-str {<span style="color:#e6db74">:handler</span> <span style="color:#e6db74">:home</span>})
+</span></span><span style="display:flex;"><span>                   <span style="color:#e6db74">&#34;&#34;</span>))
+</span></span></code></pre></div><h2 id="wrapping-up">Wrapping up</h2>
 <p>So that should be enough to get you started at least. When used as part of a larger application, there&rsquo;s going to be
 some more wrinkles of course. You&rsquo;ll probably have more state that needs to be rolled back as part of heading back -
 this should just mean that the <code>panel</code> argument becomes a map that&rsquo;s merged with the re-frame db.
 There&rsquo;s also concerns around urls, parsing values out of them, and what to do when the user first lands on a page
 that <em>isn&rsquo;t</em> the root page. I haven&rsquo;t got all the answers for those just yet, but I&rsquo;ve started grappling with them
 and I&rsquo;m hopeful I&rsquo;ll be able to write another post with some of the answers soon.</p>
-
 <p>If you liked this, or if you&rsquo;ve just got any questions, please let me know. The best way to reach me is probably on
 <a href="https://twitter.com/lfln3">Twitter</a> - DMs are open.</p>
 </div>

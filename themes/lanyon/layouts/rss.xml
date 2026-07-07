@@ -4,10 +4,12 @@
     <link>{{ .Permalink }}</link>
     <language>en-us</language>
     <author>{{ .Site.Params.Author }}</author>
-    <rights>(C) {{ .Site.LastChange.Year }}</rights>
+    <rights>(C) {{ now.Format "2006" }}</rights>
     <updated>{{ .Date }}</updated>
 
-    {{ range .Data.Pages }}
+    {{ $pages := .Pages }}
+    {{ if .IsHome }}{{ $pages = .Site.RegularPages }}{{ end }}
+    {{ range $pages }}
       {{ if eq .Type "post"}}
         <item>
           <title>{{ .Title }}</title>

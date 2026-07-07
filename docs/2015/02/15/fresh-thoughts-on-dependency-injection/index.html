@@ -30,7 +30,7 @@
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
 
   
-  <link rel="alternate" type="application/rss+xml" title="RSS" href="https://lfn3.net/atom.xml">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="https://lfn3.net/index.xml">
 </head>
 
 
@@ -57,23 +57,14 @@
   <h1 class="post-title">Fresh Thoughts on Dependency Injection</h1>
   <span class="post-date">Feb 15 2015</span>
   <p>This is essentially a follow up to an earlier post <a href="https://lfn3.net/2014/09/18/dependency-injection-a-necessary-evil/">Dependency Injection - A necessary evil?</a>,  from back when I had more reservations about using DI, and the benefits it gave me. I&rsquo;ve since been fully converted to a &lsquo;believer&rsquo;. This post is bascially about why and how I think that happened.</p>
-
 <p>I&rsquo;m still toiling in the C# mines, but I&rsquo;ve moved from using <a href="http://www.ninject.org/">Ninject</a> to a more&hellip; static library, <a href="http://autofac.org/">Autofac</a>. Ninject suffers from a little bit of <a href="http://blog.codinghorror.com/new-programming-jargon/">stringly typing</a>, while Autofac uses stuff like lambdas and generics to make errors happen at compile time rather than run time, which I&rsquo;m a huge fan of. There&rsquo;s heaps of other neat stuff too, so if you&rsquo;re using C#, it&rsquo;s almost certainly worth checking out if you haven&rsquo;t already used it.</p>
-
 <p>So the reason I was initally led to DI was due to the need to get tests across a fragile part of a long running project. This was basically a calendar you could making bookings on (the process of making a booking was fairly time consuming - the booking form has something like 30 fields on it or something.), and depending on what options you picked, it would block out more or less time around the date you chose. There were a whole bunch of other rules that could also apply, just to make it more fun.</p>
-
 <p>In any case, it was painful to manually test, and we ran into some weird bugs around public holidays and that sort of thing that we very luckily caught before they made it into production. It took that to get management to sign off on me adding tests to this area of the code. Since doing that, it&rsquo;s been (unsurprisingly) bug free.</p>
-
 <p>This experience was enough to sell me on the complexity trade offs of DI. At this point I still haven&rsquo;t fully embraced TDD or anything - I tend to mostly apply tests to areas I&rsquo;m nervous about rather than everything. Not that I would have the time to put them on everything at my day job in any case.</p>
-
 <p>The other thing that I came to realize was that DI really does enforce cleaner separation between your code - you&rsquo;re constantly asking if this bit of code really belongs in your controllers (and the answer is usually no.) so tons of stuff gets pushed further out, where it&rsquo;s easier to abstract and extract for reuse. Presently I&rsquo;m in the process of using T4 templates to generate a whole bunch of boilerplate I was writing for a lot of projects at work, something I probably never would have realised was an option without using DI.</p>
-
 <p>Being able to draw clean lines around parts of your system also means that you can reason about them in isolation. Anything that means you don&rsquo;t have to juggle a whole bunch of infomation at once is great, and by splitting everything up for the purposes of injection it becomes much more explict where exactly any bad data is coming from, as long as you let your injected objects maintain responsiblity for their output. That is, output from anything injected should be modified as little as possible - project it into a new form, rather than mutating it&rsquo;s existing one if necessary.</p>
-
 <p>And since you&rsquo;ve got these independent objects, if you can&rsquo;t pin down what exactly is causing an error, it&rsquo;s a lot easier to write code to help you find out. Put the code into a test harness, through a whole bunch of stuff at it, and make sure your invariants hold. Just make sure you print out the inputs that cause a faliure when an assertion fails.</p>
-
 <p>The last benefit I got is being able to use my test objects for development. I&rsquo;m not sure if this is something that anyone ever touts, but whenever someone needs to make changes to a database, or some service you&rsquo;re dependent on isn&rsquo;t working, I fall back on the objects I&rsquo;ve written for my tests. They&rsquo;re also great early on in development when you&rsquo;re not yet worried about integrating with actual data or services - you just want to prove the UI/UX works. Obviously you have to eventually switch back to the real thing, but avoiding that block, and hopefully maintaining flow is certainly worth the distance from reality.</p>
-
 <p>So I guess the main reason I embraced DI was because of the confidence that unit tests gave me - but once I was there, it turns out there&rsquo;s other tangible benefits you get - a better awareness of where and why to decouple your code, an easier debugging experience as a result of that. Once you&rsquo;ve got the test objects for testing, they&rsquo;re also perfect for when something external would otherwise stop you from making forward progress. I&rsquo;m sure I&rsquo;m preaching to the choir here, but if you&rsquo;re working in a mainstream OO language, and you aren&rsquo;t using dependency injection, you&rsquo;re missing out.</p>
 </div>
 

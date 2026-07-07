@@ -30,7 +30,7 @@
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
 
   
-  <link rel="alternate" type="application/rss+xml" title="RSS" href="https://lfn3.net/atom.xml">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="https://lfn3.net/index.xml">
 </head>
 
 
@@ -62,50 +62,38 @@ This led me to a bit of a surprise when I used
 It evaluates the fspec&rsquo;d function when it&rsquo;s passed to a fdef&rsquo;d function,
 not when you invoke the function. That&rsquo;s probably super unclear, so look below
 the fold for an example.</p>
-
 <p>So let&rsquo;s say we&rsquo;ve got a function, that&rsquo;s specced:</p>
-
-<pre><code class="language-clojure">(defn applier [f x y]
-  (f x y))
-
-(s/fdef applier
-        :args (s/cat :f (s/fspec :args (s/cat :x int? :y int?)
-                                 :ret int?)
-                     :x int?
-                     :y int?)
-        :ret int?)
-</code></pre>
-
-<p>Obviously this example may be slightly contrived. So since we&rsquo;re all conscientious
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-clojure" data-lang="clojure"><span style="display:flex;"><span>(<span style="color:#66d9ef">defn </span>applier [f x y]
+</span></span><span style="display:flex;"><span>  (<span style="color:#a6e22e">f</span> x y))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>(<span style="color:#a6e22e">s/fdef</span> applier
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">:args</span> (<span style="color:#a6e22e">s/cat</span> <span style="color:#e6db74">:f</span> (<span style="color:#a6e22e">s/fspec</span> <span style="color:#e6db74">:args</span> (<span style="color:#a6e22e">s/cat</span> <span style="color:#e6db74">:x</span> int? <span style="color:#e6db74">:y</span> int?)
+</span></span><span style="display:flex;"><span>                                 <span style="color:#e6db74">:ret</span> int?)
+</span></span><span style="display:flex;"><span>                     <span style="color:#e6db74">:x</span> int?
+</span></span><span style="display:flex;"><span>                     <span style="color:#e6db74">:y</span> int?)
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">:ret</span> int?)
+</span></span></code></pre></div><p>Obviously this example may be slightly contrived. So since we&rsquo;re all conscientious
 and stuff, we run around with all our vars instrumented all the time. At some
 point, we put the following into the repl:</p>
-
-<pre><code class="language-clojure">(applier (fn [x y]
-           (prn x)
-           x) 12345 3)
-</code></pre>
-
-<p>Surprisingly, this results in:</p>
-
-<pre><code class="language-clojure">-1
-0
-...
-131
-28566
-12345
-12345
-</code></pre>
-
-<p>being printed. What&rsquo;s happening here is that the function you pass in is getting
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-clojure" data-lang="clojure"><span style="display:flex;"><span>(<span style="color:#a6e22e">applier</span> (<span style="color:#66d9ef">fn </span>[x y]
+</span></span><span style="display:flex;"><span>           (prn x)
+</span></span><span style="display:flex;"><span>           x) <span style="color:#ae81ff">12345</span> <span style="color:#ae81ff">3</span>)
+</span></span></code></pre></div><p>Surprisingly, this results in:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-clojure" data-lang="clojure"><span style="display:flex;"><span><span style="color:#ae81ff">-1</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>...
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">131</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">28566</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">12345</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">12345</span>
+</span></span></code></pre></div><p>being printed. What&rsquo;s happening here is that the function you pass in is getting
 checked to see if it matches the fspec. That was a little unexpected to me.
 Especially since in my case, my fspec&rsquo;d function threw an exception in some cases,
 leading to a bit of a rabbit hole.</p>
-
 <p>Which leads to one more bit of advice: &ldquo;specs cover non-exceptional use&rdquo;.
 There isn&rsquo;t a <code>throws</code> spec. You want to write your <code>:args</code> specs such that
 they can&rsquo;t cause exceptions, or use <code>with-gen</code> to make sure you don&rsquo;t generate
 args that can cause exceptions to be thrown.</p>
-
 <p>Note all of this is as of clojure.spec 0.1.123, and clojure 1.9.0-alpha17,
 and given those version numbers, likely to change.</p>
 </div>

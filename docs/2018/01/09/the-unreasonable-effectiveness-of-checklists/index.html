@@ -30,7 +30,7 @@
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
 
   
-  <link rel="alternate" type="application/rss+xml" title="RSS" href="https://lfn3.net/atom.xml">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="https://lfn3.net/index.xml">
 </head>
 
 
@@ -60,18 +60,15 @@
 The checklist is basically just a big list of features that already exist in our codebase, and some notable gotchas
 that have caught us out before. All we do is go through it and ask ourselves if what we&rsquo;ve just written interacts with
 that feature or gotcha, and if so, have we written a test for it?</p>
-
 <p>The checklist is pretty long as a result, and constantly changing, but still really useful, especially considering the
 amount of effort that goes into it is ~5 minutes per story. In spite of us knowing we&rsquo;re going to go through the
 checklist, we still pretty much always turn up something, either a test that needs writing or some unexpected, broken
 interaction.</p>
-
 <p>All you have to do is sit down and spent 15 minutes writing a list in markdown of all the major things your
 codebase does. Every time you think you&rsquo;re done with a bit of work, take a copy, delete everything that&rsquo;s irrelevant,
 and tick everything you&rsquo;ve got a test for. Anything that&rsquo;s left, well there&rsquo;s something that&rsquo;s at least untested, and
 maybe if you think about it, buggy. The only other thing we do is try to add to the template when we introduce a bug
 that is due to unexpected interaction between what we&rsquo;re writing, and some other feature.</p>
-
 <p>For us, the return on investment for this has been exceptional. We&rsquo;ve caught enough issues that the tiny amount of time
 we&rsquo;ve spent on this has more than paid for itself. And we&rsquo;re not the
 <a href="https://www.ncbi.nlm.nih.gov/pubmed/23579353">only ones</a>.</p>

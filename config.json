@@ -4,12 +4,21 @@
     "publishdir": "docs",
 
     "builddrafts": false,
+    "disableKinds": ["taxonomy", "term"],
 
     "baseurl": "https://lfn3.net/",
     "canonifyurls": true,
     "permalinks": {
         "post": ":year/:month/:day/:title/",
         "fixed": ":title/"
+    },
+
+    "markup": {
+        "goldmark": {
+            "renderer": {
+                "unsafe": true
+            }
+        }
     },
 
     "params": {

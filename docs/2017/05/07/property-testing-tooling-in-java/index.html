@@ -30,7 +30,7 @@
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
 
   
-  <link rel="alternate" type="application/rss+xml" title="RSS" href="https://lfn3.net/atom.xml">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="https://lfn3.net/index.xml">
 </head>
 
 
@@ -61,147 +61,120 @@ of last week. And it was awesome, I always come out of there excited to make
 things. Then usually I give myself a hangover which puts an end to that.
 Anyway, the two themes we picked out from the conference were automate more,
 and property test all the things.</p>
-
 <p>I&rsquo;m already a huge fan of <a href="https://github.com/clojure/test.check">test.check</a>
 for my Clojure code, and have been feeling some friction working with the
 tooling we had for property testing in Java. So I spent some time digging into
 the options we had, and this post is the result of that.</p>
-
 <p>This post assumes you have some knowledge of what property based testing is,
 and how it works. I&rsquo;m just going to compare and contrast Java libraries that
 enable it.</p>
-
 <p>So we already had two libraries in our codebase for doing property testing:
 <a href="https://github.com/pholser/junit-quickcheck">junit-quickcheck</a> and
 <a href="https://github.com/ncredinburgh/QuickTheories">quicktheories</a>.
 I leaned slightly more towards quicktheories to start with, since it&rsquo;s got a more
 functional API that I&rsquo;m a bit of a sucker for.</p>
-
 <p>Junit, and by extension, junit-quickcheck, doesn&rsquo;t have a very functional api.
 But that&rsquo;s actually a good thing when you&rsquo;re writing Java. Coming from a Clojure
 background, the functional programming options available in Java feel a little
 clunky to be honest. Junit has been around for a while, and has an api that
 doesn&rsquo;t really try to hide that. Which is fine! It&rsquo;s easy to read and reason
 about in the context of the language it lives in.</p>
-
 <p>The junit-quickcheck library pretty logically follows the path that junit laid
 out, using annotations and test methods that take arguments to do it&rsquo;s thing:</p>
-
-<pre><code class="language-java">@Property
-public void simple(String s1, String s2)
-{
-    assertEquals(s1.length() + s2.length(), (s1 + s2).length());
-}
-</code></pre>
-
-<p>The api for &ldquo;I want to use this particular example&rdquo; is pretty obvious:</p>
-
-<pre><code class="language-java">@Test
-public void example()
-{
-    simple(&quot;hello&quot;, &quot;world!&quot;);
-}
-</code></pre>
-
-<p>The thing I like most about this library is it&rsquo;s simple and approachable for
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#a6e22e">@Property</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">simple</span>(String s1, String s2)
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    assertEquals(s1.<span style="color:#a6e22e">length</span>() <span style="color:#f92672">+</span> s2.<span style="color:#a6e22e">length</span>(), (s1 <span style="color:#f92672">+</span> s2).<span style="color:#a6e22e">length</span>());
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>The api for &ldquo;I want to use this particular example&rdquo; is pretty obvious:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#a6e22e">@Test</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">example</span>()
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    simple(<span style="color:#e6db74">&#34;hello&#34;</span>, <span style="color:#e6db74">&#34;world!&#34;</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>The thing I like most about this library is it&rsquo;s simple and approachable for
 people who are at least a little familiar with Java and Junit. Even the way you
 write a generator is comparatively simple:</p>
-
-<pre><code class="language-java">public class MatrixGenerator extends Generator&lt;Matrix&gt; {
-    public MatrixGenerator() {
-        super(Matrix.class);
-    }
-
-    @Override
-    public Matrix generate(SourceOfRandomness sourceOfRandomness,
-                           GenerationStatus generationStatus) {
-        int width = sourceOfRandomness.nextInt(0, 1000);
-        int height = sourceOfRandomness.nextInt(0, 1000);
-
-        int[][] matrix = new int[width][height];
-
-        for (int i = 0; i &lt; width; i++) {
-            for (int j = 0; j &lt; height; j++) {
-                matrix[i][j] = sourceOfRandomness.nextInt();
-            }
-        }
-
-        return new Matrix(matrix);
-    }
-}
-</code></pre>
-
-<p>Yes, it&rsquo;s verbose, but <em>shrug</em> it&rsquo;s Java. Go figure.</p>
-
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">MatrixGenerator</span> <span style="color:#66d9ef">extends</span> Generator<span style="color:#f92672">&lt;</span>Matrix<span style="color:#f92672">&gt;</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#a6e22e">MatrixGenerator</span>() {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">super</span>(Matrix.<span style="color:#a6e22e">class</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@Override</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> Matrix <span style="color:#a6e22e">generate</span>(SourceOfRandomness sourceOfRandomness,
+</span></span><span style="display:flex;"><span>                           GenerationStatus generationStatus) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">int</span> width <span style="color:#f92672">=</span> sourceOfRandomness.<span style="color:#a6e22e">nextInt</span>(0, 1000);
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">int</span> height <span style="color:#f92672">=</span> sourceOfRandomness.<span style="color:#a6e22e">nextInt</span>(0, 1000);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">int</span><span style="color:#f92672">[][]</span> matrix <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">[</span>width<span style="color:#f92672">][</span>height<span style="color:#f92672">]</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> (<span style="color:#66d9ef">int</span> i <span style="color:#f92672">=</span> 0; i <span style="color:#f92672">&lt;</span> width; i<span style="color:#f92672">++</span>) {
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> (<span style="color:#66d9ef">int</span> j <span style="color:#f92672">=</span> 0; j <span style="color:#f92672">&lt;</span> height; j<span style="color:#f92672">++</span>) {
+</span></span><span style="display:flex;"><span>                matrix<span style="color:#f92672">[</span>i<span style="color:#f92672">][</span>j<span style="color:#f92672">]</span> <span style="color:#f92672">=</span> sourceOfRandomness.<span style="color:#a6e22e">nextInt</span>();
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">new</span> Matrix(matrix);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Yes, it&rsquo;s verbose, but <em>shrug</em> it&rsquo;s Java. Go figure.</p>
 <p>So that should have given you a vague idea of how junit-quickcheck works, so I&rsquo;m
 going to contrast that with quicktheories. The first example of checking string
 length looks like this:</p>
-
-<pre><code class="language-java">@Test
-public void simple() {
-    qt().forAll(strings().allPossible().ofLengthBetween(0, 100),
-                strings().allPossible().ofLengthBetween(0, 100))
-        .checkAssert((s1, s2) -&gt;
-          assertEquals(s1.length() + s2.length(), (s1 + s2).length()));
-}
-</code></pre>
-
-<p>Clearly, it&rsquo;s a lot more functional, right? The generators are configured using
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#a6e22e">@Test</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">simple</span>() {
+</span></span><span style="display:flex;"><span>    qt().<span style="color:#a6e22e">forAll</span>(strings().<span style="color:#a6e22e">allPossible</span>().<span style="color:#a6e22e">ofLengthBetween</span>(0, 100),
+</span></span><span style="display:flex;"><span>                strings().<span style="color:#a6e22e">allPossible</span>().<span style="color:#a6e22e">ofLengthBetween</span>(0, 100))
+</span></span><span style="display:flex;"><span>        .<span style="color:#a6e22e">checkAssert</span>((s1, s2) <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          assertEquals(s1.<span style="color:#a6e22e">length</span>() <span style="color:#f92672">+</span> s2.<span style="color:#a6e22e">length</span>(), (s1 <span style="color:#f92672">+</span> s2).<span style="color:#a6e22e">length</span>()));
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Clearly, it&rsquo;s a lot more functional, right? The generators are configured using
 builders, we can write our function as a lambda&hellip; but the test body is 4 times
 the size of the junit-quickcheck example, and the actual bit we care about,
 <code>assertEquals...</code> is a lot more&hellip; buried than in the junit-quickcheck example.
 This is a problem that gets worse, as you write more complex tests.</p>
-
 <p>Another issue I have with quicktheories is that it doesn&rsquo;t integrate amazingly
 well with the rest of Junit. The <code>@Before</code> annotation doesn&rsquo;t work as expected,
 you have to explicitly call it in the middle of your assertion.</p>
-
 <p>I guess this is the general problem with quicktheories. It&rsquo;s just not Java-y
 enough, and that sticks out. The process for producing new generators suffers
 terribly from this in my opinion:</p>
-
-<pre><code class="language-java">Source&lt;Matrix&gt; matrixSource =
-  Source.of(
-    integers().between(1, 100)
-              .combine(
-                integers().between(1, 100),
-                //Can't size generator based on prior generators?
-                lists().arrayListsOf(integers().all())
-                       .ofSizeBetween(1, 100),
-                (w, h, vals) -&gt; {
-                  int[][] arr = new int[w][h];
-                  for (int i = 0; i &lt; w; i++) {
-                    for (int j = 0; j &lt; h; j++) {
-                      arr[i][j] = vals.get((i + j) % vals.size());
-                    }
-                  }
-                  return new Matrix(arr);
-                }));
-</code></pre>
-
-<p>Note this doesn&rsquo;t include functionality to allow shrinking. Compare to the
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>Source<span style="color:#f92672">&lt;</span>Matrix<span style="color:#f92672">&gt;</span> matrixSource <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>  Source.<span style="color:#a6e22e">of</span>(
+</span></span><span style="display:flex;"><span>    integers().<span style="color:#a6e22e">between</span>(1, 100)
+</span></span><span style="display:flex;"><span>              .<span style="color:#a6e22e">combine</span>(
+</span></span><span style="display:flex;"><span>                integers().<span style="color:#a6e22e">between</span>(1, 100),
+</span></span><span style="display:flex;"><span>                <span style="color:#75715e">//Can&#39;t size generator based on prior generators?</span>
+</span></span><span style="display:flex;"><span>                lists().<span style="color:#a6e22e">arrayListsOf</span>(integers().<span style="color:#a6e22e">all</span>())
+</span></span><span style="display:flex;"><span>                       .<span style="color:#a6e22e">ofSizeBetween</span>(1, 100),
+</span></span><span style="display:flex;"><span>                (w, h, vals) <span style="color:#f92672">-&gt;</span> {
+</span></span><span style="display:flex;"><span>                  <span style="color:#66d9ef">int</span><span style="color:#f92672">[][]</span> arr <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">[</span>w<span style="color:#f92672">][</span>h<span style="color:#f92672">]</span>;
+</span></span><span style="display:flex;"><span>                  <span style="color:#66d9ef">for</span> (<span style="color:#66d9ef">int</span> i <span style="color:#f92672">=</span> 0; i <span style="color:#f92672">&lt;</span> w; i<span style="color:#f92672">++</span>) {
+</span></span><span style="display:flex;"><span>                    <span style="color:#66d9ef">for</span> (<span style="color:#66d9ef">int</span> j <span style="color:#f92672">=</span> 0; j <span style="color:#f92672">&lt;</span> h; j<span style="color:#f92672">++</span>) {
+</span></span><span style="display:flex;"><span>                      arr<span style="color:#f92672">[</span>i<span style="color:#f92672">][</span>j<span style="color:#f92672">]</span> <span style="color:#f92672">=</span> vals.<span style="color:#a6e22e">get</span>((i <span style="color:#f92672">+</span> j) <span style="color:#f92672">%</span> vals.<span style="color:#a6e22e">size</span>());
+</span></span><span style="display:flex;"><span>                    }
+</span></span><span style="display:flex;"><span>                  }
+</span></span><span style="display:flex;"><span>                  <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">new</span> Matrix(arr);
+</span></span><span style="display:flex;"><span>                }));
+</span></span></code></pre></div><p>Note this doesn&rsquo;t include functionality to allow shrinking. Compare to the
 junit-quickcheck generator above. I think the junit-quickcheck generator is
 considerably easier to read, and you get shrinking out of the source of
 randomness, rather than having to supply it yourself.</p>
-
 <p>There is one problem both these libraries share, in that they require you to
 specify all of the input you require to a test up front, either in the args to
 a <code>@Property</code> annotated method, or in the <code>qt().forAll()</code> call. I was hopeful
 that the &ldquo;dark horse&rdquo; entrant
 <a href="https://github.com/HypothesisWorks/hypothesis-java">hypothesis</a>
 would let me write tests that read a little better.</p>
-
 <p>This was not the case. It&rsquo;s not ready for prime time, which the author
 openly admits. It&rsquo;s a real shame, since I the programming model looks very
 appealing.</p>
-
 <p>So the conclusion I came to was that junit-quickcheck was the best option I
 could find at the moment. It integrates the best with Junit, and has a simple,
 idiomatic api. Quicktheories could be improved to make it more competitive, for
 example by making generators have sane defaults that are more succinct than the
 current examples. To a certain extent it&rsquo;s hamstrung by the fact that it is just
 harder to use lambdas in Java than in more functional languages.</p>
-
 <p>All the code that I posted here, and used to evaluate these libraries is
 available on <a href="https://github.com/lfn3/java-comparative-quickchecking">GitHub</a>.</p>
 </div>

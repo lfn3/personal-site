@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
 
   <head>
-	<meta name="generator" content="Hugo 0.51" />
+	<meta name="generator" content="Hugo 0.164.0">
   <link href="http://gmpg.org/xfn/11" rel="profile">
   <meta http-equiv="content-type" content="text/html; charset=utf-8">
 
@@ -31,7 +31,7 @@
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
 
   
-  <link rel="alternate" type="application/rss+xml" title="RSS" href="https://lfn3.net/atom.xml">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="https://lfn3.net/index.xml">
 </head>
 
 
@@ -64,11 +64,9 @@
 assembly and get into the weeds of how programs actually run.
 A rework of the <code>asm</code> macro has <a href="https://blog.rust-lang.org/inside-rust/2020/06/08/new-inline-asm.html">recently landed</a> in nightly rust
 so it seemed like a good time.</p>
-
 <p>And compared to some other ways I&rsquo;ve tried to approach this there&rsquo;s a lot less
 setup we need to do if we just use the <a href="https://play.rust-lang.org/?version=nightly&amp;mode=debug&amp;edition=2018">rust playground</a> to
 do all the heavy lifting.</p>
-
 <p>My process for figuring things out has been pretty simple.
 I write a tiny bit of rust code, look at the assembly output
 and try to figure out what&rsquo;s going on (with lots of googling).
@@ -87,15 +85,13 @@ out.</p>
 I&rsquo;m really enjoying it, especially since we have a lot of decision making space
 to work with. The company has just turned one (there was cake, it was delicious)
 and the process of building up the code we need is still in full swing.</p>
-
 <p>Something interesting happened to me the other day. I was talking with one of my
 co-workers about a problem we were trying to solve, and was about to reach for
 one of the terms from the
-<a href="https://amzn.to/2TtXnGz">Domain Driven Design (DDD)</a><sup class="footnote-ref" id="fnref:1"><a href="#fn:1">1</a></sup>
+<a href="https://amzn.to/2TtXnGz">Domain Driven Design (DDD)</a><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>
 book, namely <a href="https://martinfowler.com/bliki/BoundedContext.html">Bounded Context</a>
 I asked him if he&rsquo;d read the book, and he hadn&rsquo;t. I didn&rsquo;t think much about it
 until I was on the tube home, and I was going over my day.</p>
-
 <p>Before we go any further, I should give you a hefty disclaimer - I&rsquo;m not any
 sort of expert in what I&rsquo;m about to write about. When I was explaining why I was
 excited about writing this to my wife, she told me it sounded like I was writing
@@ -116,7 +112,6 @@ on the internet, so let&rsquo;s dig in.</p>
 codebase. I&rsquo;ve got a pretty strong interest in functional programming by way of
 Clojure, so you&rsquo;d think working in a system where pervasive mutation is the rule
 rather than the exception would slowly drive me nuts.</p>
-
 <p>I think there&rsquo;s a few reasons I&rsquo;ve retained my sanity, but the most important
 one is the way the system is designed it&rsquo;s easy to keep a mental model of, and
 that model isn&rsquo;t often broken. Why is that the case, though?</p>
@@ -134,7 +129,6 @@ I&rsquo;ve been using <a href="https://github.com/Day8/re-frame">re-frame</a> to
 which has been a very satisfying experience. It&rsquo;s made me quite a bit happier than the month or so I spent working with
 <a href="https://vuejs.org/">Vue.js</a> for a project at <a href="https://www.lmax.com">LMAX</a>.
 But all of that&rsquo;s probably a topic for another post.</p>
-
 <p>One of the things that I (along with a good chunk of the internet, <a href="https://www.google.com/search?q=don%27t+break+the+back+button">apparently</a>)
 loathe is when a web site or app renders the back button non-functional, or otherwise stops it from doing what I expect.
 So of course as soon as I added a second panel to my application (I managed to hack away on a single page for a while.)
@@ -150,10 +144,8 @@ I had to fix the back button.</p>
         <span class="post-date">Sep 22 2018</span>
         <p>A while ago at <a href="https://lmax.com">LMAX Exchange</a> our staging environment was having services killed frequently by the OOM killer.
 This wasn&rsquo;t <em>that</em> unusual, since our staging vms are relatively under-provisioned compared to our production environments</p>
-
 <p>(We have separate performance testing environments, with much beefier hardware for making sure we go fast, whereas the staging environments
 exist more for testing our deployment and configuration.)</p>
-
 <p>But it was irritating, since it led to a reasonable amount of toil on the part of both the dev and systems teams.
 We eventually ended up figuring it out, but it was a bit of a journey.
 All of the dev team was interested in it, so we begged, bothered and cajoled the whole story out of <a href="https://github.com/Palmr">Nick</a>,
@@ -202,9 +194,7 @@ friends, but I think I need to try and dial it in a bit first.</p>
 <a href="https://hackaday.com/2018/01/23/build-an-excellent-coffee-roaster-with-a-satisfyingly-low-price-tag/">this post</a>
 about how you can roast your own coffee. Within about an hour I&rsquo;d ordered the necessary bits, and now less than a week
 later, I&rsquo;ve roasted my 5th artisanal microbatch of coffee.</p>
-
-<p><img src="https://lfn3.net/img/posts/roasting-coffee-with-a-popcorn-maker/greasy-beans.jpg" alt="roasted coffee" /></p>
-
+<p><img src="https://lfn3.net/img/posts/roasting-coffee-with-a-popcorn-maker/greasy-beans.jpg" alt="roasted coffee"></p>
 <p>As you might be able to tell, I haven&rsquo;t dialed in the actual roasting part of it just yet, but I can definitely tell
 you how to pull apart a popcorn maker.</p>
 
@@ -246,8 +236,7 @@ scene. I&rsquo;ve been using it to debug some performance issues with a library 
 about to open source called undertaker. I&rsquo;m gonna tell you a little bit about
 the why and the how of getting benchmarks to produce
 <a href="http://www.brendangregg.com/flamegraphs.html">Flamegraphs</a> like this:</p>
-
-<p><img src="https://lfn3.net/img/posts/flamegraphs-and-benchmarks/flamegraph.png" alt="flamegraph" /></p>
+<p><img src="https://lfn3.net/img/posts/flamegraphs-and-benchmarks/flamegraph.png" alt="flamegraph"></p>
 
         <a class="read-more" href="https://lfn3.net/2017/12/14/flamegraphs-and-benchmarks/">Read&nbsp;the&nbsp;rest.</a>
       </div>
@@ -275,7 +264,6 @@ the fold for an example.</p>
         <p>I&rsquo;ve spent some time working on an IntelliJ plugin during our free time at work.
 There&rsquo;s quite a bit of stuff I&rsquo;ve learned from either reading source or messing
 with things until they worked, and I thought I&rsquo;d record some of that.</p>
-
 <p>You&rsquo;ll need some knowledge of how IntelliJ plugins work, mostly about the Psi
 model and it&rsquo;s API. If you want to learn about that, you should probably start
 with <a href="http://www.jetbrains.org/intellij/sdk/docs/basics/architectural_overview/psi_files.html">this</a>
@@ -295,12 +283,10 @@ of last week. And it was awesome, I always come out of there excited to make
 things. Then usually I give myself a hangover which puts an end to that.
 Anyway, the two themes we picked out from the conference were automate more,
 and property test all the things.</p>
-
 <p>I&rsquo;m already a huge fan of <a href="https://github.com/clojure/test.check">test.check</a>
 for my Clojure code, and have been feeling some friction working with the
 tooling we had for property testing in Java. So I spent some time digging into
 the options we had, and this post is the result of that.</p>
-
 <p>This post assumes you have some knowledge of what property based testing is,
 and how it works. I&rsquo;m just going to compare and contrast Java libraries that
 enable it.</p>
@@ -313,13 +299,12 @@ enable it.</p>
       <div class="post post-summary">
         <h1 class="post-title"><a href="https://lfn3.net/2017/04/24/performance-checks-on-metrics/">Performance checks on metrics</a></h1>
         <span class="post-date">Apr 24 2017</span>
-        <p>At <a href="https://www.lmax.com/">LMAX</a> we do <a href="https://www.symphonious.net/testing-at-lmax/">a lot of automated testing</a>, including running several
+        <p>At <a href="https://www.lmax.com/">LMAX</a> we do [a lot of automated testing]
+(<a href="https://www.symphonious.net/testing-at-lmax/)">https://www.symphonious.net/testing-at-lmax/)</a>, including running several
 dedicated environments for performance testing. We&rsquo;ve got a lot of specific
 numbers that come out of these environments that we surface on dashboards like
 this:</p>
-
-<p><img src="https://lfn3.net/img/posts/performance-checks-on-metrics/perf-dashboard.png" alt="perf-dashboard" /></p>
-
+<p><img src="https://lfn3.net/img/posts/performance-checks-on-metrics/perf-dashboard.png" alt="perf-dashboard"></p>
 <p>But we also collect a bunch of other metrics from our servers and services that,
 until recently, we didn&rsquo;t have much visibility over.</p>
 
@@ -354,8 +339,8 @@ The reasons I used dependency injection in C# don&rsquo;t affect me nearly as ba
       <div class="post post-summary">
         <h1 class="post-title"><a href="https://lfn3.net/2015/10/08/leaving-the-malt-mines/">Leaving the M$alt Mines</a></h1>
         <span class="post-date">Oct 8 2015</span>
-        So a little while ago (ok, a couple of months ago now.) I quit my job at Ubquity in favour of one at LiveOps. There were a bunch of reasons for that, but you&rsquo;ll have to buy me a beer to get those out of me. The main draw though, was being able to work with Clojure instead of C# (Hence the punny title).
-There&rsquo;s a lot of posts about why and how companies moved to Clojure but not so many about individuals - I guess we don&rsquo;t really make good marketing pieces?
+        <p>So a little while ago (ok, a couple of months ago now.) I quit my job at <a href="https://www.ubiquity.co.nz/">Ubquity</a> in favour of one at <a href="http://www.liveops.com/">LiveOps</a>. There were a bunch of reasons for that, but you&rsquo;ll have to buy me a beer to get those out of me. The main draw though, was being able to work with <a href="http://Clojure.org/">Clojure</a> instead of C# (Hence the punny title).</p>
+<p>There&rsquo;s a lot of posts about why and how <a href="https://puppetlabs.com/blog/new-era-application-services-puppet-labs">companies</a> <a href="http://www.pitheringabout.com/?p=693">moved</a> <a href="https://yow.eventer.com/yow-2013-1080/lessons-learned-from-adopting-Clojure-by-jey-fields-1397">to</a> <a href="http://thoughtworks.github.io/p2/issue09/two-months-early/">Clojure</a> but not so many about individuals - I guess we don&rsquo;t really make good marketing pieces? (I&rsquo;m going to have to eat my hat on this one: <a href="http://owenrh.me.uk/blog/2015/08/24/">Owen Rees-Hayward</a> totally beat me to the punch.)</p>
 
         <a class="read-more" href="https://lfn3.net/2015/10/08/leaving-the-malt-mines/">Read&nbsp;the&nbsp;rest.</a>
       </div>
@@ -366,8 +351,7 @@ There&rsquo;s a lot of posts about why and how companies moved to Clojure but no
         <h1 class="post-title"><a href="https://lfn3.net/2015/03/08/error-handling-in-asp.net-mvc/">Error Handling in ASP.NET MVC</a></h1>
         <span class="post-date">Mar 8 2015</span>
         <p>So today we&rsquo;re gonna talk about how to make sure you don&rsquo;t show your users something like this:</p>
-
-<p><img src="https://lfn3.net/img/posts/error-handling-in-asp-net-mvc/ysod.png" alt="The yellow screen of death" /></p>
+<img src="https://lfn3.net/img/posts/error-handling-in-asp-net-mvc/ysod.png" alt="The yellow screen of death" />
 
         <a class="read-more" href="https://lfn3.net/2015/03/08/error-handling-in-asp.net-mvc/">Read&nbsp;the&nbsp;rest.</a>
       </div>
@@ -402,7 +386,6 @@ There&rsquo;s a lot of posts about why and how companies moved to Clojure but no
         <h1 class="post-title"><a href="https://lfn3.net/2014/09/18/dependency-injection-a-necessary-evil/">Dependency Injection - A necessary evil?</a></h1>
         <span class="post-date">Sep 18 2014</span>
         <p><em>Basically my position on DI has since changed - go take a look at <a href="https://lfn3.net/2015/02/14/fresh-thoughts-on-dependency-injection/">Fresh Thoughts on Dependency Injection</a></em></p>
-
 <p>So first of all, to preface this and so you get a little bit of insight from where I&rsquo;m coming from, I spend most of my days toiling in the great C# mine, so lovingly provided by Microsoft. I used to be a python guy, and I&rsquo;ve gotten dangerous with Go, and am trying to do so with Clojure. The clojure thing is recent, so this might be a bit more cargo culty than I&rsquo;d like. Anyway.</p>
 
         <a class="read-more" href="https://lfn3.net/2014/09/18/dependency-injection-a-necessary-evil/">Read&nbsp;the&nbsp;rest.</a>
@@ -424,9 +407,7 @@ There&rsquo;s a lot of posts about why and how companies moved to Clojure but no
         <h1 class="post-title"><a href="https://lfn3.net/2013/03/11/the-making-of/">The Making of</a></h1>
         <span class="post-date">Mar 11 2013</span>
         <p><em>This post is hideously out of date. Go take a look at <a href="https://lfn3.net/2015/02/14/moving-to-hugo-and-lanyon/">Moving to Hugo and Lanyon</a> for the lowdown on way this site works now</em></p>
-
 <p>So. I&rsquo;d written two posts in anticipation of getting this up and running, however they proved to be glouriously incorrect. I&rsquo;ve been through about three or four changes in terms of how I actually decided to do this, so&hellip; yeah.</p>
-
 <p>Anyway, at this point, it&rsquo;s a site that&rsquo;s built from <a href="http://jinja.pocoo.org/">Jinja2</a> templates. Mostly. In case you haven&rsquo;t noticed, some bits of it are still not yet entirely working. Mostly the contact page. And all the examples I need to throw on the page that&rsquo;s supposed to convince you to pay me. Which is just a little bit awkward.</p>
 
         <a class="read-more" href="https://lfn3.net/2013/03/11/the-making-of/">Read&nbsp;the&nbsp;rest.</a>

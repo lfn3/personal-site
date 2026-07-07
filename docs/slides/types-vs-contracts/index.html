@@ -36,39 +36,39 @@
 		  		<section>
     <h1>Contracts > Types</h2>
     <h3>Proof with clojure.spec</h3>
-
-    <aside class="notes">
-        Ok. So tonight I'm talking to about types, type systems,
-        why they aren't enough, and why should dump them for something else.
-    </aside>
+<pre><code>&lt;aside class=&quot;notes&quot;&gt;
+    Ok. So tonight I'm talking to about types, type systems,
+    why they aren't enough, and why should dump them for something else.
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <h3>Disclaimers</h3>
     <p>Big fan of Clojure</p>
     <p>Intentionally picked a fairly inflammatory topic</p>
+<pre><code>&lt;aside class=&quot;notes&quot;&gt;
+First of all, a couple of warnings.
 
-    <aside class="notes">
-    First of all, a couple of warnings.
+I'm a really big fan of Clojure, so this talks gonna be loaded with bias.
 
-    I'm a really big fan of Clojure, so this talks gonna be loaded with bias.
-
-    I did pick a fairly divisive topic. You can tell why I'm wrong at the end.
-    </aside>
+I did pick a fairly divisive topic. You can tell why I'm wrong at the end.
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <h3>What kind of type system?</h3>
     <p>Claims to be sound</p>
     <p>Static</p>
+<pre><code>&lt;aside class=&quot;notes&quot;&gt;
+I'd think I'm an good engineer, so of course,
+the first thing I'm gonna do is try and reduce scope.
 
-    <aside class="notes">
-    I'd think I'm an good engineer, so of course,
-    the first thing I'm gonna do is try and reduce scope.
+Not going to be contrasting. Just poking holes.
 
-    Not going to be contrasting. Just poking holes.
-
-    I'm going to talk about the properties that static type systems
-    try to guarantee, and how those really aren't enough.
-    </aside>
+I'm going to talk about the properties that static type systems
+try to guarantee, and how those really aren't enough.
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <h3>Why use types?</h3>
@@ -96,99 +96,99 @@
     <aside class="notes">
         Everyone here is probably interested in languages
         that have significant overhead compared to more mainstream ones.
-
-        But we want to use them because we're fairly convinced that they
-        will make us produce better, meaning less bug prone software, more
-        quickly.
-    </aside>
+<pre><code>    But we want to use them because we're fairly convinced that they
+    will make us produce better, meaning less bug prone software, more
+    quickly.
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <p>Let me paint you a word picture</p>
+<pre><code>&lt;aside class=&quot;notes&quot;&gt;
+I'm gonna conjure up a situation.
 
-    <aside class="notes">
-    I'm gonna conjure up a situation.
+This is your passion project. The thing you go home and work
+on when you've been fire-fighting production outages for the
+last 48 hours.
 
-    This is your passion project. The thing you go home and work
-    on when you've been fire-fighting production outages for the
-    last 48 hours.
+Ok that's a lie, cause you're all thinking about beer now, right?
 
-    Ok that's a lie, cause you're all thinking about beer now, right?
-
-    But imagine you're the kind of person that goes home to code after
-    debugging all day.
-    </aside>
+But imagine you're the kind of person that goes home to code after
+debugging all day.
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <img src="https://lfn3.net/img/slides/types-vs-contracts/renaissance.jpg"/>
-
-    <aside class="notes">
-    This is your program. The thing you've been quietly honing for the last year.
-    It's a masterpiece, everyone who reads it is amazed that you produced something
-    this elegant.
-    </aside>
+<pre><code>&lt;aside class=&quot;notes&quot;&gt;
+This is your program. The thing you've been quietly honing for the last year.
+It's a masterpiece, everyone who reads it is amazed that you produced something
+this elegant.
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <img src="https://lfn3.net/img/slides/types-vs-contracts/program-on-types.png"/>
+<pre><code>&lt;aside class=&quot;notes&quot;&gt;
+And this is your program on types.
+Anyone think you deserve a high five for this?
 
-    <aside class="notes">
-    And this is your program on types.
-    Anyone think you deserve a high five for this?
-
-    Of course no one actually sees this.
-    The jigsaw pieces are what your compiler deals with.
-    They're your types
-    </aside>
+Of course no one actually sees this.
+The jigsaw pieces are what your compiler deals with.
+They're your types
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <p>Types are a model of your program</p>
     <p>They describe how a program fits together</p>
     <p>And let a computer validate that</p>
+<pre><code>&lt;aside class=&quot;notes&quot;&gt;
+This is because types aren't your program.
+This is necessary, right? 
 
-    <aside class="notes">
-    This is because types aren't your program.
-    This is necessary, right? 
+We wouldn't want to try verifying your program whole cloth, 
+there's plenty of theorems showing that's a pointless excerise
 
-    We wouldn't want to try verifying your program whole cloth, 
-    there's plenty of theorems showing that's a pointless excerise
-
-    So lets take away the program for a minute, and just consider the model.
-    </aside>
+So lets take away the program for a minute, and just consider the model.
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <img src="https://lfn3.net/img/slides/types-vs-contracts/types.png"/>
+<pre><code>&lt;aside class=&quot;notes&quot;&gt;
+How much does that tell you about the program?
+I'd argue not a lot. We've stripped away all the texture, all the colour,
+A lot of what makes your program actually function.
 
-    <aside class="notes">
-    How much does that tell you about the program?
-    I'd argue not a lot. We've stripped away all the texture, all the colour,
-    A lot of what makes your program actually function.
-
-    But this is what your compiler has to work with.
-    It will be able to tell you the pieces fit together, but not that what's assembled looks correct.
-    </aside>
+But this is what your compiler has to work with.
+It will be able to tell you the pieces fit together, but not that what's assembled looks correct.
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <img src="https://lfn3.net/img/slides/types-vs-contracts/duck-tweet.png">
+<pre><code>&lt;aside class=&quot;notes&quot;&gt;
+The properties that static type systems verify aren't that interesting.
 
-    <aside class="notes">
-    The properties that static type systems verify aren't that interesting.
+At most we'll know if it has the right shape, and 
+sure, some type systems allow you to make the range of
+shapes so limited that you can be pretty sure you're doing the 'right thing'.
 
-    At most we'll know if it has the right shape, and 
-    sure, some type systems allow you to make the range of
-    shapes so limited that you can be pretty sure you're doing the 'right thing'.
-
-    But they make no guarentees about what happens when you try to do something
-    with your duck shaped data.
-    </aside>
+But they make no guarentees about what happens when you try to do something
+with your duck shaped data.
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <p>Not to say they aren't useful</p>
     <p>Just that they aren't enough</p>
-
-    <aside class="notes">
-        The predictions type systems make are imperfect, but still useful.
-        We can use the information they provide us.
-        But we can't rely on them for everything.
-    </aside>
+<pre><code>&lt;aside class=&quot;notes&quot;&gt;
+    The predictions type systems make are imperfect, but still useful.
+    We can use the information they provide us.
+    But we can't rely on them for everything.
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <h3>Other properties</h3>
@@ -214,95 +214,90 @@
     <aside class="notes">
         Do we have other options? Yes, but as before, many of these are 
         inexact.
+<pre><code>    Which is not to say they're not effective. Simple methods can
+    catch many errors.
 
-        Which is not to say they're not effective. Simple methods can
-        catch many errors.
-
-        What's missing from this list?
-    </aside>
+    What's missing from this list?
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <img src="https://lfn3.net/img/slides/types-vs-contracts/contract.jpg"/>
+<pre><code>&lt;aside class=&quot;notes&quot;&gt;
+This isn't a new idea. It's been around since the 80s.
+The version I'm going to talk about, as implemented in
+Clojure, is a bit more recent - it's still in an alpha at the moment.
 
-    <aside class="notes">
-    This isn't a new idea. It's been around since the 80s.
-    The version I'm going to talk about, as implemented in
-    Clojure, is a bit more recent - it's still in an alpha at the moment.
-
-    That said, let's look at some code:
-    </aside>
+That said, let's look at some code:
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <pre><code class="clojure">int?</code></pre>
     <aside class="notes">
         This is one of the simplest possible specs.
         Anyone guess what it's asserting?
-
-        So next thing, how do we use something like that?
-    </aside>
+<pre><code>    So next thing, how do we use something like that?
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <pre><code>(require '[clojure.spec :as s])
+<p>(s/valid? int? 1)
+;; =&gt; true</p>
+<p>(s/valid? int? &ldquo;1&rdquo;)
+;; =&gt; false</code></pre>
+<aside class="notes">
+Hopefully this is relatively clear.
+We&rsquo;re pulling in the spec namespace, and using it to validate some data.</p>
+<pre><code>    Ok, so the first difference between a type system and a contract system 
+    should be obvious at this point.
 
-(s/valid? int? 1)
-;; => true
+    Contracts are executable. We can ask questions about the 
+    data we're putting into them, and use the results of that 
+    programatically.
 
-(s/valid? int? "1")
-;; => false</code></pre>
-    <aside class="notes">
-        Hopefully this is relatively clear.
-        We're pulling in the spec namespace, and using it to validate some data.
+    Ok. Next question. Can anyone tell me what int? is?
 
-        Ok, so the first difference between a type system and a contract system 
-        should be obvious at this point.
-
-        Contracts are executable. We can ask questions about the 
-        data we're putting into them, and use the results of that 
-        programatically.
-
-        Ok. Next question. Can anyone tell me what int? is?
-
-        It's a function. That's it. Just a function, that returns true or false.
-        Which means we can do this:
-    </aside>
+    It's a function. That's it. Just a function, that returns true or false.
+    Which means we can do this:
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <pre><code>(defn is-a-spanner? [x]
   (= x "spanner"))
+<p>(s/valid? is-a-spanner? &ldquo;spanner&rdquo;)
+;; =&gt; true</p>
+<p>(s/valid? is-a-spanner? &ldquo;wrench&rdquo;)
+;; =&gt; false</code></pre>
+<aside class="notes">
+Here we&rsquo;re using defn to define a function, and
+that function checks we&rsquo;re getting a spanner and
+not a wrench.</p>
+<pre><code>    Why is this interesting?
 
-(s/valid? is-a-spanner? "spanner") 
-;; => true
+    Our specs and our programming language are the same.
+    We get the full power and expressivity of the programming language,
+    rather than the pale imatation that a type system provides.
 
-(s/valid? is-a-spanner? "wrench") 
-;; => false</code></pre>
-    <aside class="notes">
-        Here we're using defn to define a function, and
-        that function checks we're getting a spanner and
-        not a wrench.
-
-        Why is this interesting?
-
-        Our specs and our programming language are the same.
-        We get the full power and expressivity of the programming language,
-        rather than the pale imatation that a type system provides.
-
-        There's another other key selling point to spec, but we'll have to
-        do a bit of work to see it.
-    </aside>
+    There's another other key selling point to spec, but we'll have to
+    do a bit of work to see it.
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <pre><code class="clojure">(s/def ::int int?) 
 ;; => :user/int
+<p>(s/valid? ::int 1)
+;; =&gt; true</code></pre>
+<aside class="notes">
+So here what we&rsquo;re doing is mapping a couple of keywords to some functions.</p>
+<pre><code>    These get put into a global registry which we can then use here.
 
-(s/valid? ::int 1) 
-;; => true</code></pre>
-    <aside class="notes">
-        So here what we're doing is mapping a couple of keywords to some functions.
-
-        These get put into a global registry which we can then use here.
-
-        And why exactly would you want to do that?
-    </aside>
+    And why exactly would you want to do that?
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <pre><code class="clojure">(s/explain-data ::int "test")
@@ -314,13 +309,13 @@
 ;;              :in   []}]}</code></pre>
  <aside class="notes">
     So we can use stuff like this.
+<pre><code>Most of the information here is useful when you're dealing with nested data,
+rather than with just simple scalar values.
 
-    Most of the information here is useful when you're dealing with nested data,
-    rather than with just simple scalar values.
-
-    But hopefully you're starting to see one of the key parts of this systems
-    design.
-    Everything is data.
+But hopefully you're starting to see one of the key parts of this systems
+design.
+Everything is data.
+</code></pre>
  </aside>
 </section>
 <section>
@@ -331,11 +326,11 @@
     <aside class="notes">
         Of course Clojure is kind of cheating here,
         since our code is data.
-
-        What does this let you actually do?
-        Well we could go full circle and write a type checker.
-        Except someone else already did that.
-    </aside>
+<pre><code>    What does this let you actually do?
+    Well we could go full circle and write a type checker.
+    Except someone else already did that.
+&lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <img src="https://lfn3.net/img/slides/types-vs-contracts/type-checker.png"/>
@@ -347,53 +342,49 @@
 <section>
     <pre><code class="clojure">(defn foo [x]
   (inc x))
+<p>(s/fdef foo
+{:args (s/cat :x int?)
+:ret int?
+:fn #(= (+ (-&gt; % :args :x)
+1)
+(:ret %))})</code></pre>
+<aside class="notes">
+I&rsquo;ll go through this one slowly, since there&rsquo;s a bit going on here.</p>
+<pre><code>     Here we're defining a simple function, which will just add one to whatever we put in it.
 
-(s/fdef foo 
-        {:args (s/cat :x int?)
-         :ret int?
-         :fn #(= (+ (-> % :args :x) 
-                    1)
-                 (:ret %))})</code></pre>
-     <aside class="notes">
-         I'll go through this one slowly, since there's a bit going on here.
+     Down here, we're slapping a spec around our function.
+     In args we're checking x is an int, the cat wrapping it basically consumes the entire seq
+     of arguments by name.
 
-         Here we're defining a simple function, which will just add one to whatever we put in it.
+     Ret is checking the result is an int.
 
-         Down here, we're slapping a spec around our function.
-         In args we're checking x is an int, the cat wrapping it basically consumes the entire seq
-         of arguments by name.
+     In the final :fn bit defines an anonymous function that's 
+     used to validate the results relative to the arguments.
 
-         Ret is checking the result is an int.
-
-         In the final :fn bit defines an anonymous function that's 
-         used to validate the results relative to the arguments.
-
-         Can't use this like a plain spec from above.                     
-     </aside>
+     Can't use this like a plain spec from above.                     
+ &lt;/aside&gt;
+</code></pre>
 </section>
 <section>
     <pre><code class="clojure">(require '[clojure.spec.test :as st])
-
-(st/check 'user/foo)
-;; => ... {:result true, 
-;;         :num-tests 1000, 
-;;         :seed 1473583960073}</code></pre>
+<p>(st/check &lsquo;user/foo)
+;; =&gt; &hellip; {:result true,
+;;         :num-tests 1000,
+;;         :seed 1473583960073}</code></pre></p>
 <aside class="notes">
     Requiring test ns, using it.
+<pre><code>Anyone recognize this style of output? 
 
-    Anyone recognize this style of output? 
-
-    It's from Clojure's quickcheck port, test.check.
+It's from Clojure's quickcheck port, test.check.
+</code></pre>
 </aside>
 </section>
 <section>
     <pre><code class="clojure">(st/instrument)
 ;; => [user/foo]
-
-(foo "spanner")
-;; => Call to #'user/foo did
-;; not conform to spec...</code></pre>
-
+<p>(foo &ldquo;spanner&rdquo;)
+;; =&gt; Call to #&lsquo;user/foo did
+;; not conform to spec&hellip;</code></pre></p>
 <aside class="notes">
     Useful for catching programmer error at development time,
     or catching inconistencies.
@@ -401,15 +392,14 @@
 </section>
 <section>
 <p>Looks a lot like a type system?</p>
-
 <aside class="notes">
     Yeah. But, in my opinion, it's quite a bit simpler.
+<pre><code>Get to use the same language.
 
-    Get to use the same language.
+Can be used (more easily) programmatically
 
-    Can be used (more easily) programmatically
-
-    Extensible
+Extensible
+</code></pre>
 </aside>
 </section>
 <section>
