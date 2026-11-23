@@ -19,3 +19,22 @@ h2:after {
     margin-top: 0.9em;
     z-index: -1;
 }
+
+details {
+    margin-top: 20px;
+}
+
+details > summary {
+    font-family: "PT Sans", Helvetica, Arial, sans-serif;
+    font-size: 1.1em;
+    color: #268bd2;
+    cursor: pointer;
+}
+
+details > summary:hover {
+    text-decoration: underline;
+}
+
+details[open] > summary {
+    margin-bottom: 20px;
+}
