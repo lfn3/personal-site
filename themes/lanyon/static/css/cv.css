@@ -38,3 +38,59 @@ details > summary:hover {
 details[open] > summary {
     margin-bottom: 20px;
 }
+
+.print-only {
+    display: none;
+}
+
+@media print {
+    @page {
+        margin: 0;
+    }
+
+    html {
+        font-size: 14px;
+    }
+
+    .container {
+        max-width: none;
+    }
+
+    body {
+        padding: 15mm;
+        box-decoration-break: clone;
+    }
+
+    details,
+    .masthead,
+    .page > .page-title {
+        display: none;
+    }
+
+    .print-only {
+        display: block;
+    }
+
+    .cv-contact {
+        margin-bottom: 1rem;
+    }
+
+    .cv-contact p {
+        margin: 0;
+        font-size: 0.9em;
+    }
+
+    .years {
+        margin-top: -8px;
+    }
+
+    h2,
+    h3,
+    .years {
+        break-after: avoid;
+    }
+
+    ul {
+        break-inside: avoid;
+    }
+}

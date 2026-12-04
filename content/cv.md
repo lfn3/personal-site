@@ -10,8 +10,6 @@ stylesheet = "cv.css"
 I've been writing code professionally for over a decade, and for a decade prior to that as a hobbyist and student. 
 Over the last seven years I've been a polyglot programmer, working primarily in Python and Rust.
 
-I've worked at both large and small organisations, where I was instrumental in establishing a boutique fixed income asset manager, 
-scaling a new line of PM facing tooling and most recently bootstrapping an AI first fintech startup.
 I've adapted repeatedly to rapidly changing environments, and delivered on ambitious deadlines within organisations that solve
 problems with code rather than spreadsheets.
 Prior to this I've worked with JVM languages in low latency, high performance environments with zero tolerance for failures.
@@ -57,9 +55,9 @@ I've also tried to record some of my more fully formed thoughts on [my blog](htt
 - Launched the firm's first fund and scaled to several more across different structures - ETFs, hedge funds, UCITS, and segregated mandates.
 - Migrated services from VM based deployment to Kubernetes deployment with Helm.
 - Contributed code used across the entire firm, from models and their data infrastructure to trading systems
-  and portfolio management all the way through to back office data feeds and processes.
+  and portfolio management through to back office data feeds and processes.
 - Wrote and maintained a job scheduler used to run the more than 1,500 Python jobs constituting many of the
-  processes mentioned above on an autoscaling Kubernetes infrastructure.
+  processes mentioned above on autoscaling Kubernetes infrastructure.
 - Developed domain expertise in fixed income across bonds, CDS, swaps, options and other instrument classes.
 
 ### Developer at [LMAX](https://www.lmax.com/)
